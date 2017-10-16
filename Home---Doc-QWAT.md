@@ -2,7 +2,7 @@ Wiki QWAT Lausanne (en construction)
 
 Objectifs : 
 
-* regrouper de la documentation
+* regrouper la documentation QWAT
 * informer les utilisateurs QWAT sur certains outils ou astuces
 
 
