@@ -2,13 +2,21 @@
 
 ## Utilisation du modèle de représentation "Contrôle"
 
-Voir la démo ci-dessous
+![Modèle Contrôle](https://github.com/dsavary/VDLNetwork/blob/master/image/model_control.png)
+
+Voir la démo ci-dessous :
 
 ![Modèle de représentation "Contrôle"](https://github.com/dsavary/VDLNetwork/blob/master/gifs/pluginVDLNetwok_control_tool.gif)
 
 
 ## Utilisation de l'outil de contrôle du plugin "VDLNetwork"
 
-Voir la démo ci-dessous
+![Outil de contrôle](https://github.com/dsavary/VDLNetwork/blob/master/image/control_tool.png)
+
+Voir la démo ci-dessous :
+
+![Utilisation de l'outil de contrôle](https://github.com/dsavary/VDLNetwork/blob/master/gifs/pluginVDLNetwok_control_tool.gif)
+
+
 
 
