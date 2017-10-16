@@ -5,7 +5,6 @@
 Voir la démo ci-dessous
 
 ![Modèle de représentation "Contrôle"](https://github.com/dsavary/VDLNetwork/blob/master/gifs/pluginVDLNetwok_control_tool.gif)
-[Modèle représentation "Contrôle"](./gifs/utilisation_model_control.gif)
 
 
 ## Utilisation de l'outil de contrôle du plugin "VDLNetwork"
