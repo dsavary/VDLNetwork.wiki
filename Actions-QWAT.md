@@ -6,7 +6,7 @@ Lors de l'utilisation d'une action dans QGIS - QWAT, il est **impératif**
 * de cliquer sur l'objet dans la carte sur lequel on veut exécuter l'action
 
 Il existe 3 méthodes pour déclencher une action dans QGIS: 
-* outil actions standard ![action](https://github.com/dsavary/VDLNetwork/blob/master/image/action_formulaire.png)
+* outil actions standard ![action](https://github.com/dsavary/VDLNetwork/blob/master/image/action_tool.png)
 * outil identifier + clic
 * ouvrir le formulaire de l'objet, puis en haut à gauche, clic sur Action / choisir l'action ![action depuis formulaire](https://github.com/dsavary/VDLNetwork/blob/master/image/action_formulaire.png)
 
