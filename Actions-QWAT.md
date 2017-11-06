@@ -7,7 +7,7 @@ Lors de l'utilisation d'une action dans QGIS - QWAT, il est **impératif**
 
 Il existe 3 méthodes pour déclencher une action dans QGIS: 
 * outil actions standard ![action](https://github.com/dsavary/VDLNetwork/blob/master/image/action_tool.PNG)
-* outil identifier + clic
+* outil identifier + clic droit
 * ouvrir le formulaire de l'objet, puis en haut à gauche, clic sur Action / choisir l'action ![action depuis formulaire](https://github.com/dsavary/VDLNetwork/blob/master/image/action_formulaire.png)
 
 ## Action "reprise des infos de la mesure" 
