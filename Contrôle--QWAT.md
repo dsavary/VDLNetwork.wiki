@@ -54,4 +54,27 @@ Cette table contient la liste des contrôles à effectuer par l'outil, notamment
 * active : contrôle visible dans la liste des contrôles lors de l’exécution du plugin (* obligatoire)
 * chexk_defaut : active ou non par défaut le contrôle à exécuter (* obligatoire)
 
+Structure en SQL de la table : 
 
+`
+CREATE TABLE qwat_vl.usr_control_request
+(
+  id serial NOT NULL,
+  code_error character varying(100),
+  layer_name character varying(100) NOT NULL,
+  description text,
+  attribute_name character varying[],
+  key_attribute character varying(20) NOT NULL DEFAULT 'id_r'::character varying,
+  sql_function text NOT NULL,
+  sql_param character varying(100),
+  sql_clause_where text,
+  geom_name character varying(100) NOT NULL DEFAULT 'geom_r'::character varying,
+  geom_type character varying(30) NOT NULL DEFAULT 'POINTZ'::character varying, -- Type de géométrie pour le resultat du contrôle
+  geom_srid integer NOT NULL DEFAULT 21781, -- système de coordonnées pour l'export du résultat
+  geom_dim smallint NOT NULL DEFAULT 3, -- dimension de la géométrie
+  layer_style text,
+  active boolean NOT NULL DEFAULT true,
+  check_defaut boolean NOT NULL DEFAULT true,
+  CONSTRAINT usr_control_request_pkey PRIMARY KEY (id)
+);
+`
