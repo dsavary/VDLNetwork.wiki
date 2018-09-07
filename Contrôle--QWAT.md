@@ -37,21 +37,21 @@ Voir la démo ci-dessous :
 
 Pour que ce plugin fonctionne, il est impératif de définir une table dans une base de données de type "Postgres".
 Cette table contient la liste des contrôles à effectuer par l'outil, notamment : 
-id : identifiant du contrôle (* obligatoire)
-code_error : code de l'erreur 
-layer_name : nom de la couche qui va être créée dans QGIS si le contrôle est positif (* obligatoire)
-description : description qui explique le contrôle
-attribute_name : noms des attributs à récupérer (ceci n'est pas utilisé par le plugin)
-key_attribute : clé identifiant de la couche ajouté (* obligatoire)
-sql_function : Fonction SQL du contrôle à exécuter (* obligatoire)
-sql_param : non utilisé par le plugin
-sql_clause_where : condition WHERE à rajouter à la requête - non utilisé par le plugin
-geom_name : nom de l'attribut qui comporte la géométrie du contrôle (* obligatoire)
-geom_type : type de géométrie retourné par le contrôle (* obligatoire)
-geom_srid : numéro ESPG identifiant le système de coordonnées utilisé pour la couche à ajoutée (* obligatoire)
-geom_dim : dimension de la géométrie ajoutée au projet (* obligatoire)
-layer_style : lien vers un fichier de type QML définissant la symbologie de la couche de contrôle à ajouter
-active : contrôle visible dans la liste des contrôles lors de l’exécution du plugin (* obligatoire)
-chexk_defaut : active ou non par défaut le contrôle à exécuter (* obligatoire)
+* id : identifiant du contrôle (* obligatoire)
+* code_error : code de l'erreur 
+* layer_name : nom de la couche qui va être créée dans QGIS si le contrôle est positif (* obligatoire)
+* description : description qui explique le contrôle
+* attribute_name : noms des attributs à récupérer (ceci n'est pas utilisé par le plugin)
+* key_attribute : clé identifiant de la couche ajouté (* obligatoire)
+* sql_function : Fonction SQL du contrôle à exécuter (* obligatoire)
+* sql_param : non utilisé par le plugin
+* sql_clause_where : condition WHERE à rajouter à la requête - non utilisé par le plugin
+* geom_name : nom de l'attribut qui comporte la géométrie du contrôle (* obligatoire)
+* geom_type : type de géométrie retourné par le contrôle (* obligatoire)
+* geom_srid : numéro ESPG identifiant le système de coordonnées utilisé pour la couche à ajoutée (* obligatoire)
+* geom_dim : dimension de la géométrie ajoutée au projet (* obligatoire)
+* layer_style : lien vers un fichier de type QML définissant la symbologie de la couche de contrôle à ajouter
+* active : contrôle visible dans la liste des contrôles lors de l’exécution du plugin (* obligatoire)
+* chexk_defaut : active ou non par défaut le contrôle à exécuter (* obligatoire)
 
 
