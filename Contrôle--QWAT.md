@@ -56,7 +56,7 @@ Cette table contient la liste des contrôles à effectuer par l'outil, notamment
 
 Structure en SQL de la table : 
 
-`
+
 CREATE TABLE qwat_vl.usr_control_request
 (
   id serial NOT NULL,
@@ -77,4 +77,4 @@ CREATE TABLE qwat_vl.usr_control_request
   check_defaut boolean NOT NULL DEFAULT true,
   CONSTRAINT usr_control_request_pkey PRIMARY KEY (id)
 );
-`
+
