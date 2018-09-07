@@ -9,6 +9,9 @@ Voir la démo ci-dessous :
 ![Modèle représentation "Contrôle"](https://github.com/dsavary/VDLNetwork/blob/master/gifs/utilisation_model_control.gif)
 
 
+***
+
+
 ## Utilisation de l'outil de contrôle du plugin "VDLNetwork"
 
 1. Cliquez sur l'icône ci-dessous (plugin VDLNetwork - control tool)
