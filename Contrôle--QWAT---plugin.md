@@ -72,7 +72,11 @@ Une fois la table définie dans votre base de données Postgres,
 ## Requêtes de contrôles
 
 Grâce à cette configuration, l'utilisateur est libre de définir n'importe quels contrôles sur ces données simplement en définissant une requête SQL. Le résultat de la requête doit cependant contenir une géométrie et un identifiant.
-Par. exemple : ```SELECT * FROM qwat_od.pipe WHERE ST_INTERSECTS(geometry3d,bbox);``` où bbox est la géométrie de la zone définie. Il est possible de définir une requête sans prendre en compte la zone définie par l'utilisateur (bbox).
+Par. exemple : 
+```
+SELECT * FROM qwat_od.pipe WHERE ST_INTERSECTS(geometry3d,bbox);
+``` 
+où bbox est la géométrie de la zone définie. Il est possible de définir une requête sans prendre en compte la zone définie par l'utilisateur (bbox).
 
 L'utilisateur peut aussi définir une fonction ou procédure stockée qui exécute une requête en passant comme paramètre la zone définie "bbox". Par ex. : 
 
