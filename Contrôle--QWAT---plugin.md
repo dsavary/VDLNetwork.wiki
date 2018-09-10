@@ -42,9 +42,8 @@ Cette table contient la liste des contrôles à effectuer par l'outil, notamment
 * check_defaut : active ou non par défaut le contrôle à exécuter (* obligatoire). _Ex. : false_
 
 Structure en SQL de la table : 
-> 
-CREATE TABLE qwat_vl.usr_control_request
-(
+ 
+CREATE TABLE qwat_vl.usr_control_request(
   id serial NOT NULL,
   code_error character varying(100),
   layer_name character varying(100) NOT NULL,
@@ -63,4 +62,3 @@ CREATE TABLE qwat_vl.usr_control_request
   check_defaut boolean NOT NULL DEFAULT true,
   CONSTRAINT usr_control_request_pkey PRIMARY KEY (id)
 );
-> 
