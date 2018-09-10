@@ -79,7 +79,37 @@ SELECT * FROM qwat_od.pipe WHERE ST_INTERSECTS(geometry3d,bbox);
 où bbox est la géométrie de la zone définie. Il est possible de définir une requête sans prendre en compte la zone définie par l'utilisateur (bbox).
 
 L'utilisateur peut aussi définir une fonction ou procédure stockée qui exécute une requête en passant comme paramètre la zone définie "bbox". Par ex. : 
+```
+(SELECT * FROM qwat_od.fn_ctrl_pipe_connect_dist(bbox))
+```
+```
 
+CREATE OR REPLACE FUNCTION qwat_od.fn_ctrl_pipe_connect_dist(IN polygon geometry DEFAULT '010300002015550000010000000500000000000000381E204100000000E097024100000000381E204100000000B8BF0241000000008A2D204100000000B8BF0241000000008A2D204100000000E097024100000000381E204100000000E0970241'::geometry)
+  RETURNS TABLE(id_r bigint, id_pipe_r integer, fk_status_r integer, fk_function_r integer, cts_r integer, node_r integer, geom_r geometry, dist_r numeric, code_error_r smallint) AS
+$BODY$
+
+	DECLARE
+		result RECORD;
+	BEGIN
+
+		RETURN QUERY 
+		--SELECT id FROM qwat_od.pipe WHERE fk_status != 13002 AND geometry3d && polygon;
+		WITH
+		pipe_selection(id, fk_status,fk_node_a,fk_node_b, fk_function, geom) AS
+			(SELECT id, fk_status,fk_node_a,fk_node_b, fk_function, geometry3d FROM qwat_od.pipe WHERE fk_status!=13002 AND deleted is false AND ST_Intersects(geometry3d,polygon) is true),
+			/*AND ST_Intersects(geometry3d,ST_GeomFromText('POLYGON((528156 152316,528156 153591,530117 153591, 530117 152316, 528156 152316))',21781)) is true),*/
+		vertex(id, id_pipe,fk_status,fk_function,cts,node,geom) AS 
+			(SELECT ROW_NUMBER() OVER() as id, t.* FROM (SELECT id as id_pipe, fk_status,fk_function, ST_NPoints(geom), fk_node_a, ST_StartPoint(geom)::geometry(POINTZ,21781) as geom FROM pipe_selection 
+					UNION ALL SELECT id as id_pipe, fk_status,fk_function, ST_NPoints(geom), fk_node_b, ST_EndPoint(geom)::geometry(POINTZ,21781) as geom FROM pipe_selection) t)
+		SELECT distinct v.id, v.id_pipe,v.fk_status,v.fk_function,v.cts,v.node, v.geom,(SELECT ST_Distance(v.geom,geom) FROM pipe_selection WHERE id!=v.id_pipe ORDER BY 1 LIMIT 1)::numeric as dist_close, 150::smallint as code_error FROM vertex v 
+			WHERE (SELECT id FROM pipe_selection WHERE id!=v.id_pipe AND ST_DWithin(v.geom, geom,0.001) ORDER BY ST_Distance(v.geom,geom) LIMIT 1) is null AND 
+				(SELECT ST_Distance(v.geom,geom) FROM pipe_selection WHERE id!=v.id_pipe ORDER BY 1 LIMIT 1) < 0.15 
+				ORDER BY dist_close;
+		--select id FROM pipe_selection;
+		
+	END;
+$BODY$
+```
 
 La table de configuration des contrôles dans le plugin ne contient pas une liste de contrôles géométriques "standard", mais voici une liste des contrôles qui pourraient être intégrés : 
 * Objets lignes (conduite) non connectées
