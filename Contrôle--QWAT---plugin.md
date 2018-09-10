@@ -25,13 +25,13 @@ Voir la démo ci-dessous :
 Pour que ce plugin fonctionne, il est impératif de définir une table dans une base de données de type "Postgres".
 Cette table contient la liste des contrôles à effectuer par l'outil, notamment : 
 * id : identifiant du contrôle (* obligatoire)
-* code_error : code de l'erreur 
-* layer_name : nom de la couche qui va être créée dans QGIS si le contrôle est positif (* obligatoire)
-* description : description qui explique le contrôle
-* attribute_name : noms des attributs à récupérer (ceci n'est pas utilisé par le plugin)
-* key_attribute : clé identifiant de la couche ajouté (* obligatoire)
-* sql_function : Fonction SQL du contrôle à exécuter (* obligatoire)
-* sql_param : non utilisé par le plugin
+* code_error : code de l'erreur. _Ex. : 137_ 
+* layer_name : nom de la couche qui va être créée dans QGIS si le contrôle est positif (* obligatoire). _Ex. : 137 - Conduites non connectées_
+* description : description qui explique le contrôle. _Ex. : Retourne une liste des conduites non connectées à d'autres conduites_
+* attribute_name : noms des attributs à récupérer d'une table dans une SELECT SQL (ceci n'est pas encore implémenté par le plugin)
+* key_attribute : clé identifiant de la couche ajouté (* obligatoire). _Ex. : idr_
+* sql_function : Fonction SQL du contrôle à exécuter (* obligatoire). _Ex. : (SELECT * FROM qwat_od.fn_ctrl_pipe_connect(bbox))_
+* sql_param : paramètre à remplacer dans la requête SQL, variable obligatoire "bbox"pour intégrer l'emprise géométrique (* obligatoire). _Ex. : bbox_
 * sql_clause_where : condition WHERE à rajouter à la requête - non utilisé par le plugin
 * geom_name : nom de l'attribut qui comporte la géométrie du contrôle (* obligatoire)
 * geom_type : type de géométrie retourné par le contrôle (* obligatoire)
