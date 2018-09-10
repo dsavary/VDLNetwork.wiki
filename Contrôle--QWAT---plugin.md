@@ -29,21 +29,20 @@ Cette table contient la liste des contrôles à effectuer par l'outil, notamment
 * layer_name : nom de la couche qui va être créée dans QGIS si le contrôle est positif (* obligatoire). _Ex. : 137 - Conduites non connectées_
 * description : description qui explique le contrôle. _Ex. : Retourne une liste des conduites non connectées à d'autres conduites_
 * attribute_name : noms des attributs à récupérer d'une table dans une SELECT SQL (ceci n'est pas encore implémenté par le plugin)
-* key_attribute : clé identifiant de la couche ajouté (* obligatoire). _Ex. : idr_
+* key_attribute : clé identifiant de la couche ajouté (* obligatoire). _Ex. : id_r_
 * sql_function : Fonction SQL du contrôle à exécuter (* obligatoire). _Ex. : (SELECT * FROM qwat_od.fn_ctrl_pipe_connect(bbox))_
 * sql_param : paramètre à remplacer dans la requête SQL, variable obligatoire "bbox"pour intégrer l'emprise géométrique (* obligatoire). _Ex. : bbox_
-* sql_clause_where : condition WHERE à rajouter à la requête - non utilisé par le plugin
-* geom_name : nom de l'attribut qui comporte la géométrie du contrôle (* obligatoire)
-* geom_type : type de géométrie retourné par le contrôle (* obligatoire)
-* geom_srid : numéro ESPG identifiant le système de coordonnées utilisé pour la couche à ajoutée (* obligatoire)
-* geom_dim : dimension de la géométrie ajoutée au projet (* obligatoire)
-* layer_style : lien vers un fichier de type QML définissant la symbologie de la couche de contrôle à ajouter
-* active : contrôle visible dans la liste des contrôles lors de l’exécution du plugin (* obligatoire)
-* chexk_defaut : active ou non par défaut le contrôle à exécuter (* obligatoire)
+* sql_clause_where : condition WHERE à rajouter à la requête - encore non implémenté dans le plugin. 
+* geom_name : nom de l'attribut qui comporte la géométrie du contrôle (* obligatoire). _Ex. : geom_r_
+* geom_type : type de géométrie retourné par le contrôle (* obligatoire). _Ex. : POINTZ_
+* geom_srid : numéro ESPG identifiant le système de coordonnées utilisé pour la couche à ajoutée (* obligatoire). _Ex. : 21781_
+* geom_dim : dimension de la géométrie ajoutée au projet (* obligatoire). _Ex. : 3_
+* layer_style : lien vers un fichier de type QML définissant la symbologie de la couche de contrôle à ajouter. _Ex. : /qml/control_layer/Conduite_non_connectee.qml_
+* active : contrôle visible dans la liste des contrôles lors de l’exécution du plugin (* obligatoire). _Ex. : true_
+* check_defaut : active ou non par défaut le contrôle à exécuter (* obligatoire). _Ex. : false_
 
 Structure en SQL de la table : 
-
-`
+> 
 CREATE TABLE qwat_vl.usr_control_request
 (
   id serial NOT NULL,
@@ -64,4 +63,4 @@ CREATE TABLE qwat_vl.usr_control_request
   check_defaut boolean NOT NULL DEFAULT true,
   CONSTRAINT usr_control_request_pkey PRIMARY KEY (id)
 );
-`
+> 
