@@ -63,3 +63,15 @@ CREATE TABLE qwat_vl.usr_control_request(
   CONSTRAINT usr_control_request_pkey PRIMARY KEY (id)
 );
 ```
+
+Une fois la table définie dans votre base de données Postgres, 
+* Chargez/importez cette table dans le projet QGIS pour lequel des contrôles veulent être effectués.
+* Définissez les paramètres du plugin en choississant la base de données, le schéma et la table de contrôle, comme illustré ci-dessous : 
+
+
+## Requêtes de contrôles
+
+Grâce à cette configuration, l'utilisateur est libre de définir n'importe quels contrôles sur ces données simplement en définissant une requête SQL. Le résultat de la requête doit cependant contenir une géométrie et un identifiant.
+Par. : `SELECT * FROM qwat_od.pipe WHERE ST_INTERSECTS(geometry3d,bbox);`  où bbox est la géométrie de la zone définie. Il est possible de définir une requête sans prendre en compte la zone définie par l'utilisateur (bbox).
+
+L'utilisateur peut aussi définir une fonction ou procédure stockée qui execute une requête en passant comme paramètre
