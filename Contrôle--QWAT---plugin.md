@@ -43,12 +43,12 @@ Cette table contient la liste des contrôles à effectuer par l'outil, notamment
 
 Structure en SQL de la table : 
  
-CREATE TABLE qwat_vl.usr_control_request(
+> CREATE TABLE qwat_vl.usr_control_request(
   id serial NOT NULL,
   code_error character varying(100),
   layer_name character varying(100) NOT NULL,
   description text,
-  attribute_name character varying[],
+>   attribute_name character varying[],
   key_attribute character varying(20) NOT NULL DEFAULT 'id_r'::character varying,
   sql_function text NOT NULL,
   sql_param character varying(100),
